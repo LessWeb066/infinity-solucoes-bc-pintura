@@ -94,3 +94,11 @@ form.addEventListener("submit", e => {
   window.open(url, "_blank", "noopener");
 });
 render();
+
+// Botão flutuante some sobre o formulário para não cobrir os botões
+const floatBtn = document.querySelector(".float-whats");
+if (floatBtn && form) {
+  new IntersectionObserver(entries => {
+    entries.forEach(e => floatBtn.classList.toggle("concealed", e.isIntersecting));
+  }, { threshold: 0.08 }).observe(form);
+}
